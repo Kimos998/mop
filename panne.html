@@ -20,14 +20,28 @@
 </head>
 <body class="bg-[#f4f6f8] text-gray-800 font-sans min-h-screen">
 
-    <!-- ==================== EN-TÊTE SIMPLE ==================== -->
-    <header class="bg-white border-b border-gray-200">
-        <div class="max-w-[860px] mx-auto px-4 h-14 flex items-center justify-between">
-            <h1 class="text-lg font-semibold text-gray-900">Litiges Cdiscount</h1>
+    <!-- ==================== CONTENU PRINCIPAL COMPACT ==================== -->
+    <main class="w-full max-w-[1440px] mx-auto px-3.5 py-2.5">
+
+        <!-- Barre supérieure unique : Catégorie + Sous-catégorie + Menu ⋮ -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 mb-3">
+            <!-- Sélecteur Catégorie -->
+            <div class="flex items-center gap-1.5 flex-1 min-w-[200px]">
+                <label for="categorySelect" class="text-xs font-medium text-gray-600 whitespace-nowrap">Catégorie</label>
+                <select id="categorySelect" class="w-full bg-white border border-gray-300 rounded-md px-2.5 py-1.5 text-sm text-gray-800 focus:outline-none focus:border-blue-500">
+                </select>
+            </div>
+
+            <!-- Sélecteur Sous-catégorie -->
+            <div class="flex items-center gap-1.5 flex-1 min-w-[200px]">
+                <label for="subcategorySelect" class="text-xs font-medium text-gray-600 whitespace-nowrap">Sous-catégorie</label>
+                <select id="subcategorySelect" class="w-full bg-white border border-gray-300 rounded-md px-2.5 py-1.5 text-sm text-gray-800 focus:outline-none focus:border-blue-500">
+                </select>
+            </div>
 
             <!-- Menu ⋮ -->
-            <div class="relative">
-                <button id="menuBtn" type="button" aria-label="Menu" class="px-2.5 py-1 text-xl leading-none text-gray-600 hover:bg-gray-100 rounded-md cursor-pointer">
+            <div class="relative shrink-0">
+                <button id="menuBtn" type="button" aria-label="Menu" class="px-2.5 py-1 text-xl leading-none text-gray-600 bg-white border border-gray-300 hover:bg-gray-100 rounded-md cursor-pointer">
                     ⋮
                 </button>
                 <div id="menuDropdown" class="hidden absolute right-0 mt-1 w-44 bg-white border border-gray-200 rounded-lg shadow-md py-1 z-20">
@@ -42,114 +56,50 @@
                 </div>
             </div>
         </div>
-    </header>
 
-    <!-- ==================== CONTENU PRINCIPAL ==================== -->
-    <main class="max-w-[860px] mx-auto px-4 py-5">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
-                    }
-                }
-            }
-        };
-    </script>
-</head>
-<body class="bg-gray-100 text-gray-800 font-sans min-h-screen">
-
-    <!-- ==================== EN-TÊTE SIMPLE ==================== -->
-    <header class="bg-white border-b border-gray-200">
-        <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
-            <h1 class="text-lg font-semibold text-gray-900">Litiges Cdiscount</h1>
-
-            <!-- Menu ⋮ -->
-            <div class="relative">
-                <button id="menuBtn" type="button" aria-label="Menu" class="px-2.5 py-1 text-xl leading-none text-gray-600 hover:bg-gray-100 rounded-md cursor-pointer">
-                    ⋮
-                </button>
-                <div id="menuDropdown" class="hidden absolute right-0 mt-1 w-44 bg-white border border-gray-200 rounded-lg shadow-md py-1 z-20">
-                    <a href="#rbt-liv-apres" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">RBT / Liv apres</a>
-                    <a href="#dossier" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">Dossier</a>
-                    <a href="#rec" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">Rec</a>
-                    <a href="#sav" class="block px-3.5 py-2 text-sm font-semibold text-blue-600 bg-blue-50">SAV</a>
-                    <a href="#esc" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">Esc</a>
-                    <a href="#remarques" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">remarques</a>
-                    <a href="#lv-exp" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">lv/exp</a>
-                    <a href="#rbt" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">RBT</a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- ==================== CONTENU PRINCIPAL ==================== -->
-    <main class="max-w-3xl mx-auto px-4 py-5">
-
-        <!-- Sélecteurs Catégorie et Sous-catégorie -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
-            <div>
-                <label for="categorySelect" class="block text-xs font-medium text-gray-600 mb-1">Catégorie</label>
-                <select id="categorySelect" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:border-blue-500">
-                </select>
-            </div>
-            <div>
-                <label for="subcategorySelect" class="block text-xs font-medium text-gray-600 mb-1">Sous-catégorie</label>
-                <select id="subcategorySelect" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:border-blue-500">
-                </select>
-            </div>
-        </div>
-
-        <!-- 3 Blocs : Client, Vendeur, Action / Note -->
-        <div class="space-y-4">
+        <!-- 3 Blocs côte à côte sur une seule ligne (empilés sur mobile <= 768px) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
 
             <!-- Bloc 1 : Message pour le client -->
-            <section class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <label for="clientText" class="text-sm font-semibold text-gray-900">Message pour le client</label>
+            <section class="bg-white border border-gray-200 rounded-lg p-3 shadow-sm flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                    <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
+                        <label for="clientText" class="text-sm font-semibold text-gray-900 whitespace-nowrap">Message pour le client</label>
                         <select id="clientVariantSelect" class="hidden text-xs bg-gray-50 border border-gray-300 rounded-md px-2 py-1 text-gray-700 max-w-full focus:outline-none focus:border-blue-500"></select>
                     </div>
-                    <button id="copyClientBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md cursor-pointer">
+                    <button id="copyClientBtn" type="button" class="shrink-0 px-2.5 py-1 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md cursor-pointer">
                         Copier
                     </button>
                 </div>
-                <textarea id="clientText" rows="6" placeholder="Aucun modèle pour ce cas" class="w-full border border-gray-300 rounded-md p-2.5 text-sm text-gray-800 leading-relaxed focus:outline-none focus:border-blue-500 resize-y"></textarea>
+                <textarea id="clientText" placeholder="Aucun modèle pour ce cas" class="w-full h-[300px] md:h-[calc(100vh-145px)] min-h-[300px] border border-gray-300 rounded-md p-2.5 text-sm text-gray-800 leading-relaxed focus:outline-none focus:border-blue-500 resize-y"></textarea>
             </section>
 
             <!-- Bloc 2 : Message pour le vendeur -->
-            <section class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <label for="vendeurText" class="text-sm font-semibold text-gray-900">Message pour le vendeur</label>
+            <section class="bg-white border border-gray-200 rounded-lg p-3 shadow-sm flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                    <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
+                        <label for="vendeurText" class="text-sm font-semibold text-gray-900 whitespace-nowrap">Message pour le vendeur</label>
                         <select id="vendeurVariantSelect" class="hidden text-xs bg-gray-50 border border-gray-300 rounded-md px-2 py-1 text-gray-700 max-w-full focus:outline-none focus:border-blue-500"></select>
                     </div>
-                    <button id="copyVendeurBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md cursor-pointer">
+                    <button id="copyVendeurBtn" type="button" class="shrink-0 px-2.5 py-1 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md cursor-pointer">
                         Copier
                     </button>
                 </div>
-                <textarea id="vendeurText" rows="6" placeholder="Aucun modèle pour ce cas" class="w-full border border-gray-300 rounded-md p-2.5 text-sm text-gray-800 leading-relaxed focus:outline-none focus:border-blue-500 resize-y"></textarea>
+                <textarea id="vendeurText" placeholder="Aucun modèle pour ce cas" class="w-full h-[300px] md:h-[calc(100vh-145px)] min-h-[300px] border border-gray-300 rounded-md p-2.5 text-sm text-gray-800 leading-relaxed focus:outline-none focus:border-blue-500 resize-y"></textarea>
             </section>
 
             <!-- Bloc 3 : Action / Note -->
-            <section class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <label for="noteText" class="text-sm font-semibold text-gray-900">Action / Note</label>
+            <section class="bg-white border border-gray-200 rounded-lg p-3 shadow-sm flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                    <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
+                        <label for="noteText" class="text-sm font-semibold text-gray-900 whitespace-nowrap">Action / Note</label>
                         <select id="noteVariantSelect" class="hidden text-xs bg-gray-50 border border-gray-300 rounded-md px-2 py-1 text-gray-700 max-w-full focus:outline-none focus:border-blue-500"></select>
                     </div>
-                    <button id="copyNoteBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md cursor-pointer">
+                    <button id="copyNoteBtn" type="button" class="shrink-0 px-2.5 py-1 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md cursor-pointer">
                         Copier
                     </button>
                 </div>
-                <textarea id="noteText" rows="3" placeholder="Aucun modèle pour ce cas" class="w-full border border-gray-300 rounded-md p-2.5 text-sm text-gray-800 leading-relaxed focus:outline-none focus:border-blue-500 resize-y"></textarea>
+                <textarea id="noteText" placeholder="Aucun modèle pour ce cas" class="w-full h-[300px] md:h-[calc(100vh-145px)] min-h-[300px] border border-gray-300 rounded-md p-2.5 text-sm text-gray-800 leading-relaxed focus:outline-none focus:border-blue-500 resize-y"></textarea>
             </section>
 
         </div>
