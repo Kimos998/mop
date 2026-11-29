@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Litiges Cdiscount</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-[#f4f6f8] text-gray-800 font-sans min-h-screen">
+
+    <!-- ==================== EN-TÊTE SIMPLE ==================== -->
+    <header class="bg-white border-b border-gray-200">
+        <div class="max-w-[860px] mx-auto px-4 h-14 flex items-center justify-between">
+            <h1 class="text-lg font-semibold text-gray-900">Litiges Cdiscount</h1>
+
+            <!-- Menu ⋮ -->
+            <div class="relative">
+                <button id="menuBtn" type="button" aria-label="Menu" class="px-2.5 py-1 text-xl leading-none text-gray-600 hover:bg-gray-100 rounded-md cursor-pointer">
+                    ⋮
+                </button>
+                <div id="menuDropdown" class="hidden absolute right-0 mt-1 w-44 bg-white border border-gray-200 rounded-lg shadow-md py-1 z-20">
+                    <a href="#rbt-liv-apres" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">RBT / Liv apres</a>
+                    <a href="#dossier" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">Dossier</a>
+                    <a href="#rec" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">Rec</a>
+                    <a href="#sav" class="block px-3.5 py-2 text-sm font-semibold text-blue-600 bg-blue-50">SAV</a>
+                    <a href="#esc" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">Esc</a>
+                    <a href="#remarques" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">remarques</a>
+                    <a href="#lv-exp" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">lv/exp</a>
+                    <a href="#rbt" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">RBT</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CONTENU PRINCIPAL ==================== -->
+    <main class="max-w-[860px] mx-auto px-4 py-5">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans min-h-screen">
+
+    <!-- ==================== EN-TÊTE SIMPLE ==================== -->
+    <header class="bg-white border-b border-gray-200">
+        <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+            <h1 class="text-lg font-semibold text-gray-900">Litiges Cdiscount</h1>
+
+            <!-- Menu ⋮ -->
+            <div class="relative">
+                <button id="menuBtn" type="button" aria-label="Menu" class="px-2.5 py-1 text-xl leading-none text-gray-600 hover:bg-gray-100 rounded-md cursor-pointer">
+                    ⋮
+                </button>
+                <div id="menuDropdown" class="hidden absolute right-0 mt-1 w-44 bg-white border border-gray-200 rounded-lg shadow-md py-1 z-20">
+                    <a href="#rbt-liv-apres" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">RBT / Liv apres</a>
+                    <a href="#dossier" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">Dossier</a>
+                    <a href="#rec" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">Rec</a>
+                    <a href="#sav" class="block px-3.5 py-2 text-sm font-semibold text-blue-600 bg-blue-50">SAV</a>
+                    <a href="#esc" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">Esc</a>
+                    <a href="#remarques" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">remarques</a>
+                    <a href="#lv-exp" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">lv/exp</a>
+                    <a href="#rbt" class="block px-3.5 py-2 text-sm text-gray-700 hover:bg-gray-100">RBT</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CONTENU PRINCIPAL ==================== -->
+    <main class="max-w-3xl mx-auto px-4 py-5">
+
+        <!-- Sélecteurs Catégorie et Sous-catégorie -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            <div>
+                <label for="categorySelect" class="block text-xs font-medium text-gray-600 mb-1">Catégorie</label>
+                <select id="categorySelect" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:border-blue-500">
+                </select>
+            </div>
+            <div>
+                <label for="subcategorySelect" class="block text-xs font-medium text-gray-600 mb-1">Sous-catégorie</label>
+                <select id="subcategorySelect" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:border-blue-500">
+                </select>
+            </div>
+        </div>
+
+        <!-- 3 Blocs : Client, Vendeur, Action / Note -->
+        <div class="space-y-4">
+
+            <!-- Bloc 1 : Message pour le client -->
+            <section class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <label for="clientText" class="text-sm font-semibold text-gray-900">Message pour le client</label>
+                        <select id="clientVariantSelect" class="hidden text-xs bg-gray-50 border border-gray-300 rounded-md px-2 py-1 text-gray-700 max-w-full focus:outline-none focus:border-blue-500"></select>
+                    </div>
+                    <button id="copyClientBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md cursor-pointer">
+                        Copier
+                    </button>
+                </div>
+                <textarea id="clientText" rows="6" placeholder="Aucun modèle pour ce cas" class="w-full border border-gray-300 rounded-md p-2.5 text-sm text-gray-800 leading-relaxed focus:outline-none focus:border-blue-500 resize-y"></textarea>
+            </section>
+
+            <!-- Bloc 2 : Message pour le vendeur -->
+            <section class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <label for="vendeurText" class="text-sm font-semibold text-gray-900">Message pour le vendeur</label>
+                        <select id="vendeurVariantSelect" class="hidden text-xs bg-gray-50 border border-gray-300 rounded-md px-2 py-1 text-gray-700 max-w-full focus:outline-none focus:border-blue-500"></select>
+                    </div>
+                    <button id="copyVendeurBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md cursor-pointer">
+                        Copier
+                    </button>
+                </div>
+                <textarea id="vendeurText" rows="6" placeholder="Aucun modèle pour ce cas" class="w-full border border-gray-300 rounded-md p-2.5 text-sm text-gray-800 leading-relaxed focus:outline-none focus:border-blue-500 resize-y"></textarea>
+            </section>
+
+            <!-- Bloc 3 : Action / Note -->
+            <section class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <label for="noteText" class="text-sm font-semibold text-gray-900">Action / Note</label>
+                        <select id="noteVariantSelect" class="hidden text-xs bg-gray-50 border border-gray-300 rounded-md px-2 py-1 text-gray-700 max-w-full focus:outline-none focus:border-blue-500"></select>
+                    </div>
+                    <button id="copyNoteBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md cursor-pointer">
+                        Copier
+                    </button>
+                </div>
+                <textarea id="noteText" rows="3" placeholder="Aucun modèle pour ce cas" class="w-full border border-gray-300 rounded-md p-2.5 text-sm text-gray-800 leading-relaxed focus:outline-none focus:border-blue-500 resize-y"></textarea>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ==================== DONNÉES ET SCRIPT ==================== -->
+    <script>
+        /**
+         * Base de données complète : 6 catégories et 17 sous-catégories
+         */
+        const DATA = [
+            {
+                id: "cat1",
+                name: "1. Refus de prise en charge",
+                subcategories: [
+                    {
+                        id: "1.1",
+                        name: "1.1 Refus non justifié",
+                        client: [
+                            {
+                                label: "Client",
+                                text: "Bonjour,\nLe vendeur a refusé la prise en charge de votre produit. Ce refus n’étant pas justifié, nous lui demandons donc ce jour de vous apporter soit :\n\nUn rapport d'expertise complet expliquant les motifs d'exclusion de garantie de votre produit.\nUne solution acceptable dans les 48h ouvrés.\nNous vous invitons à rester en contact avec votre vendeur directement depuis ce fil de discussion et vous remercions de votre bonne collaboration,\n\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Général (48h)",
+                                text: "Bonjour,\n\nNous accusons réception de votre réponse et vous en remercions ; Cependant nous ne pouvons valider votre refus de prise en charge, En effet :\n\nLe produit est toujours éligible à une prise en charge SAV,\nVous ne fournissez pas de rapport d'expertise conforme,\nVous ne fournissez aucune photo ni descriptif de la panne permettant de justifier votre refus,\nPouvez vous apporter les éléments permettant de confirmer votre refus dans les 48h ouvres ou, le cas échéant, nous indiquer la solution que vous allez mettre en place?\n\nNous vous remercions de votre réactivité et comptons sur votre confirmation de prise en charge de la demande du client.\n\nBonne journée,"
+                            },
+                            {
+                                label: "Rapport d'expertise casse (48h)",
+                                text: "Cher vendeur,\n\nMerci de transmettre un rapport d'expertise conforme, indiquant que la panne du produit est liée à la casse.\nA défaut, nous vous demandons de procéder aux réparations de l'article sous 48h.\nSans retour de votre part sous 48h, nous procéderons au remboursement de cette commande à votre charge.\n\nCordialement,\n\nLe Service Client Cdiscount"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note",
+                                text: "Mise en attente 48h ouvrés | Refus non justifié : demande de rapport d'expertise conforme ou solution SAV au vendeur."
+                            }
+                        ]
+                    },
+                    {
+                        id: "1.2",
+                        name: "1.2 Refus justifié",
+                        client: [
+                            {
+                                label: "Client",
+                                text: "Bonjour,\n\nLe vendeur ne peut prendre en charge votre demande car il indique que le dysfonctionnement de votre produit n'est pas dû à un défaut de fabrication.\n\nIl peut toutefois vous proposer un devis de réparation que vous serez libre d’accepter ou pas.\n\nMerci pour votre compréhension,\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Vendeur",
+                                text: "Bonjour,\n\nNous accusons réception de votre réponse et vous en remercions ; Nous notons votre refus de prise en charge de cette demande (et validons sa justification) et en informons notre client.\n\nSi cela est possible, nous vous laissons établir un devis de réparation, que le client sera libre d'accepter ou non.\n\nNous vous remercions de votre réactivité.\nBonne journée,"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note",
+                                text: "Refus validé et justifié | Client informé, possibilité de devis de réparation."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "cat2",
+                name: "2. Diagnostic & Solutions SAV",
+                subcategories: [
+                    {
+                        id: "2.1",
+                        name: "2.1 Demande de solutions SAV (48h / 72h)",
+                        client: [],
+                        vendeur: [
+                            {
+                                label: "Vendeur",
+                                text: "Bonjour,\n\nNous accusons réception de votre réponse et vous en remercions.\n\nNous vous rappelons que ce dernier doit être posé dans les 72 h et qu'une des solutions suivantes doit être enclenchée :\n\n- Etiquette de retour prépayée ou coordonnées d'un transporteur et date d'enlèvement pour un produit volumineux\n- Le remplacement du produit défectueux\n- La réparation du produit en panne\n- Le remboursement du produit\n\nPouvez vous apporter une réponse dans les 48 h ouvres en indiquant la solution que vous allez mettre en place?\n\nNous vous remercions de votre réactivité et comptons sur votre confirmation de prise en charge de la demande du client.\n\nBonne journée,"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note",
+                                text: "2305 | Demande de solution SAV conforme sous 48h ouvrés."
+                            }
+                        ]
+                    },
+                    {
+                        id: "2.2",
+                        name: "2.2 Demande d'informations complémentaires / Diagnostic",
+                        client: [
+                            {
+                                label: "Client",
+                                text: "Bonjour,\n\nPour pouvoir traiter votre demande, le vendeur a besoin d’informations complémentaires :\n\nLe véhicule avec la batterie correctement branchée.\nLa tentative d'allumage en appuyant sur le bouton de démarrage.\nLa réaction du véhicule (ou l'absence de réaction).\nSi possible, les phares, les sons ou tout autre élément qui fonctionne ou ne fonctionne pas.\n\nA réception des informations, le vendeur vous proposera une solution de prise en charge.\n\nDe notre coté, nous veillerons à ce que cette solution soit mise en œuvre correctement et dans un délai raisonnable. Nous vous invitons à rester en contact avec votre vendeur directement depuis ce fil de discussion et vous remercions de votre bonne collaboration,\n\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Vendeur",
+                                text: "Bonjour,\n\nNous accusons réception de votre réponse et vous en remercions ; Vous avez indiqué avoir besoin d'éléments complémentaires afin d'établir un diagnostic,\n\nNous prenons contact avec le client afin d'appuyer votre demande et qu'il vous apporte les informations demandées dans les meilleurs délais,\n\nNous vous laissons donc poursuivre et reviendrons vers le client et vous dans 5 jours afin de nous assurer de la bonne suite des évènements.\n\nNous vous remercions de votre réactivité et comptons sur vous pour une résolution dans les délais de cette panne.\n\nBonne journée,"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note",
+                                text: "391- Mise en attente - 5 jours | Attendre la réponse du client."
+                            }
+                        ]
+                    },
+                    {
+                        id: "2.3",
+                        name: "2.3 Clôture faute d'infos client",
+                        client: [
+                            {
+                                label: "Client",
+                                text: "Bonjour,\n\nComme indiqué dans notre message précédent, le vendeur avait besoin d’informations afin de traiter au mieux votre demande,\n\nA ce jour, n'ayant toujours pas reçu les éléments, il est dans l'incapacité de vous proposer une prise en charge de votre produit en panne,\n\nDe notre coté, nous clôturons le dossier et vous invitons à rester en contact avec votre vendeur directement depuis ce fil de discussion.\n\nCordialement,\n\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Vendeur",
+                                text: "Bonjour,\n\nVous avez indiqué avoir besoin d'éléments complémentaires afin d'établir un diagnostic, et vous ne les avez, à ce jour pas obtenu.\n\nNous clôturons le dossier faute d’informations suffisantes. Néanmoins, une fois les informations données par le client, nous vous invitons à prendre en charge sa demande.\n\nNous vous remercions de votre réactivité.\n\nBonne journée,"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Clôture standard",
+                                text: "Clôture du dossier faute d'infos client."
+                            },
+                            {
+                                label: "Enlèvement à domicile",
+                                text: "J ai informé la cliente que le vendeur était toujours en attente des informations nécessaires pour organiser l enlèvement du colis à domicile. Je l ai invitée à répondre au vendeur via la discussion en cours afin de fournir les informations demandées et d accélérer le traitement de sa demande."
+                            }
+                        ]
+                    },
+                    {
+                        id: "2.4",
+                        name: "2.4 Proposition de solutions au client",
+                        client: [
+                            {
+                                label: "Client",
+                                text: "Bonjour,\n\nLe vendeur vous propose deux solutions :\n\nL’envoi d’un moteur central neuf.\nLe remplacement par une machine reconditionnée, dont l’état est estimé à 90 % de celui d’une machine neuve.\n\nNous vous invitons à confirmer votre choix directement auprès du vendeur via cette discussion afin qu’il puisse procéder à la solution retenue.\n\nNous restons à votre disposition pour toute information complémentaire.\n\nCordialement,\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Vendeur",
+                                text: "Bonjour,\n\nNous avons déjà contacté le client et sommes actuellement dans l’attente de son retour concernant les deux solutions proposées.\n\nDans le cas où le client refuserait ces propositions, nous vous invitons à envisager une autre solution adaptée, notamment le retour du produit, étant donné que le client nous a déjà indiqué qu’il ne dispose pas de la possibilité de le réparer.\n\nMerci de votre compréhension et de votre collaboration.\n\nCordialement,"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note",
+                                text: "En attente du choix du client concernant les solutions proposées par le vendeur."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "cat3",
+                name: "3. Retour & Prise en charge",
+                subcategories: [
+                    {
+                        id: "3.1",
+                        name: "3.1 Procédure de retour : Étiquette de retour",
+                        client: [
+                            {
+                                label: "Utilisation étiquette",
+                                text: "Bonjour,\n\nAfin de retourner votre produit, nous vous invitons à suivre les instructions communiquées par le vendeur.\n\nCe dernier vous a fourni une étiquette de retour. Nous vous invitons à vous rendre au point de dépôt le plus proche prenant en charge cette étiquette.\n\nPensez à conserver votre preuve de dépôt et à la télécharger directement depuis votre espace client.\n\nDès que le vendeur aura confirmé la réception du produit retourné, une solution adaptée à votre situation pourra être mise en place.\n\nNous vous remercions pour votre compréhension et votre collaboration.\n\nCordialement,\n\nL’équipe Cdiscount"
+                            },
+                            {
+                                label: "Étiquette fournie (date)",
+                                text: "Bonjour,\n\nLe vendeur vous a proposé une solution conforme pour renvoyer votre produit.\n\nVous pouvez maintenant renvoyer votre produit en imprimant l'étiquette de retour fournie par le vendeur le [DATE].\n\nPensez à conserver la preuve de dépôt de votre colis.\n\nA bientôt,\nL’équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Suivi après confirmation - 10 jours",
+                                text: "Bonjour,\n\nNous accusons réception de votre réponse et vous en remercions.\n\nVous avez confirmé au client la solution de prise en charge envisagée et disposez désormais, semble-t-il, de l'ensemble des éléments nécessaires à sa mise en œuvre.\n\nNous vous invitons donc à poursuivre les démarches engagées. Nous reprendrons contact avec vous ainsi qu'avec le client dans un délai de 10 jours afin de nous assurer du bon déroulement de la prise en charge et de l'avancement de la résolution du problème.\n\nDans l'intervalle, nous vous invitons à communiquer directement sur ce fil toute nouvelle information ou avancée concernant le dossier, notamment :\n\nLe lien de suivi en cas de réexpédition du produit ;\nLa date de prise en charge ou de rendez-vous, le cas échéant ;\nLe délai prévisionnel de résolution ;\nToute autre information utile au suivi de la demande.\n\nNous vous remercions pour votre réactivité et comptons sur votre engagement afin de garantir une résolution dans les meilleurs délais.\n\nBonne journée,\n\nL'équipe Cdiscount"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note complète",
+                                text: "J’ai informé la cliente que le vendeur avait déjà fourni une étiquette de retour afin de renvoyer le produit. Je l’ai invitée à suivre les étapes indiquées, à retourner le produit au vendeur et à fournir une preuve de dépôt afin d’assurer le suivi du retour. Une fois le retour confirmé par le vendeur, une solution sera proposée."
+                            },
+                            {
+                                label: "Court",
+                                text: "me 6j"
+                            }
+                        ]
+                    },
+                    {
+                        id: "3.2",
+                        name: "3.2 Procédure de retour : Adresse & Frais de retour",
+                        client: [
+                            {
+                                label: "Adresse complète + preuve + 10j",
+                                text: "Bonjour,\n\nNous vous invitons à retourner l’article bien emballé et correctement protégé à l’adresse communiquée par le vendeur.\n\n[ADRESSE DU VENDEUR]\n\nAfin de nous permettre de suivre et de régulariser votre demande, merci de nous transmettre la preuve de retour, indiquant :\n\nle numéro de suivi du colis ;\nl’adresse à laquelle l’article a été retourné ;\nle ticket de caisse correspondant aux frais de retour, afin de permettre leur régularisation.\n\nNous reprendrons contact avec vous dans 10 jours afin de faire le point sur l’avancement de votre demande.\nNous vous invitons également à rester en contact avec le vendeur via la discussion afin d’obtenir toutes les informations nécessaires et de prendre connaissance des éventuelles solutions proposées.\nVotre réponse nous permettra d’accélérer le traitement de votre demande.\nBonne journée."
+                            },
+                            {
+                                label: "Retour adresse + frais 7,59€ + 10j",
+                                text: "Bonjour,\n\nLe vendeur a confirmé la prise en charge qu’il souhaite mettre en place.\n\nNous le laissons donc poursuivre les démarches et reviendrons vers vous dans un délai de 10 jours afin de nous assurer du bon déroulement de la procédure.\n\nNous vous invitons à retourner le produit à l’adresse communiquée par le vendeur.\n\nUn remboursement de 7,59 €, correspondant aux frais de retour, sera crédité sur votre compte bancaire sous un délai de 3 à 5 jours.\n\nNous vous invitons à suivre les instructions communiquées par le vendeur et à nous transmettre une preuve de dépôt ainsi que le numéro de suivi afin de pouvoir suivre l’acheminement du colis.\n\nNous vous remercions également de rester en contact avec votre vendeur directement depuis ce fil de discussion.\n\nNous vous remercions pour votre collaboration.\n\nCordialement,\n\nL’équipe Cdiscount"
+                            },
+                            {
+                                label: "Avance frais 7,59€ créditée",
+                                text: "Bonjour,\n\nNous constatons que le vendeur vous a fourni une procédure de retour conforme.\n\nJe vous invite à appliquer la procédure de retour qui vous a été fournie afin de retourner votre produit.\n\nJe viens donc de créditer votre compte bancaire d'un montant de 7,59 € pour avancer les frais de retour.\n\nAprès le retour du produit, merci de transmettre la preuve de dépôt ainsi que la facture afin de finaliser le remboursement des frais de retour. Veuillez également maintenir le contact avec le vendeur via le même fil de discussion.\n\nDès réception du produit dans son entrepôt, le vendeur prendra en charge votre demande.\n\nEn cas de besoin, n'hésitez pas à demander notre intervention.\n\nMerci pour votre compréhension,\n\nCordialement,\n\nL'équipe Cdiscount"
+                            },
+                            {
+                                label: "Court (7,59€ sous 3 à 5j)",
+                                text: "Bonjour,\n\nNous vous invitons à renvoyer le produit à l'adresse communiquée par le vendeur.\nUn remboursement d'un montant de 7,59 € sera visible sur votre compte bancaire sous 3 à 5 jours pour couvrir les frais de retour.\n\nNous vous remercions pour votre compréhension.\n\nCordialement,\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Relance retour à l'adresse (10j)",
+                                text: "Bonjour,\n\nNous vous informons que le client a été relancé afin de retourner l’article à votre adresse, conformément à la procédure communiquée.\nNous vous invitons à prendre en charge sa demande dès réception du colis et à nous tenir informés de la suite donnée au dossier.\nNous reprendrons contact avec le client dans 10 jours afin de suivre l’avancement de la situation et de nous assurer de la bonne prise en charge de sa demande.\nNous vous remercions pour votre réactivité et votre collaboration.\nÀ défaut de réponse claire de votre part, le remboursement de la commande pourra être effectué à vos frais.\nBonne journée."
+                            },
+                            {
+                                label: "Avance frais de retour + 10j",
+                                text: "Bonjour,\n\nNous accusons réception de votre réponse et vous en remercions.\n\nVous avez confirmé au client la solution de prise en charge envisagée et disposez désormais, semble-t-il, de l'ensemble des éléments nécessaires à sa mise en œuvre.\n\nNous avançons les frais de retour au client, et nous vous invitons donc à poursuivre les démarches engagées. Nous reprendrons contact avec vous ainsi qu'avec le client dans un délai de 10 jours afin de nous assurer du bon déroulement de la prise en charge et de l'avancement de la résolution du problème.\n\nDans l'intervalle, nous vous invitons à communiquer directement sur ce fil toute nouvelle information ou avancée concernant le dossier, notamment :\n\nLe lien de suivi en cas de réexpédition du produit ;\nLa date de prise en charge ou de rendez-vous, le cas échéant ;\nLe délai prévisionnel de résolution ;\nToute autre information utile au suivi de la demande.\n\nNous vous remercions pour votre réactivité.\n\nCordialement,\nL'équipe Cdiscount"
+                            },
+                            {
+                                label: "Confirmation PEC (échange/réparation)",
+                                text: "Bonjour,\n\nNous accusons réception de votre réponse et vous en remercions ; Vous avez confirmé au client la prise en charge que vous souhaitez mettre en place et semblez avoir tous les éléments nécessaires au bon déroulé de celle-ci.\n\nNous vous laissons donc poursuivre et reviendrons vers le client et vous afin de nous assurer de la bonne suite des évènements.\n\nNB: le client souhaite avoir un échange de la même référence ou une réparation.\n\nNous vous remercions de votre réactivité.\n\nCordialement,\n\nL'équipe Cdiscount"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note",
+                                text: "Mise en attente 10 jours | Retour à l'adresse du vendeur + suivi des frais de retour."
+                            }
+                        ]
+                    },
+                    {
+                        id: "3.3",
+                        name: "3.3 Confirmation de prise en charge / Échange",
+                        client: [
+                            {
+                                label: "Instructions retour / tests (10j)",
+                                text: "Bonjour,\n\nLe vendeur a confirmé la prise en charge qu'il souhaite mettre en place et notons que vous êtes satisfait de cette réponse. Nous le laissons donc poursuivre et reviendrons vers vous dans 10 jours afin de nous assurer de la bonne suite des évènements.\n\nNous vous invitons à suivre les instructions données (retour du produit / tests à effectuer ou autre) et à rester en contact avec votre vendeur directement depuis ce fil de discussion. Nous vous remercions de votre bonne collaboration,\n\nL'équipe Cdiscount"
+                            },
+                            {
+                                label: "Client satisfait (10j)",
+                                text: "Bonjour,\n\nLe vendeur a confirmé la prise en charge qu'il souhaite mettre en place et notons que vous êtes satisfait de cette réponse. Nous le laissons donc poursuivre et reviendrons vers vous dans 10 jours afin de nous assurer de la bonne suite des évènements.\n\nNous vous invitons à rester en contact avec votre vendeur directement depuis ce fil de discussion et vous remercions de votre bonne collaboration,\n\nL'équipe Cdiscount"
+                            },
+                            {
+                                label: "Avec adresse de retour (10j)",
+                                text: "Bonjour,\n\nLe vendeur a confirmé la prise en charge qu'il souhaite mettre en place et notons que vous êtes satisfait de cette réponse. Nous le laissons donc poursuivre et reviendrons vers vous dans 10 jours afin de nous assurer de la bonne suite des évènements.\n\nNous vous invitons à suivre les instructions données pour le retour du produit :\n[ADRESSE DU VENDEUR]\net à rester en contact avec votre vendeur directement depuis ce fil de discussion. Nous vous remercions de votre bonne collaboration,\n\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Suivi 10 jours",
+                                text: "Bonjour,\n\nNous accusons réception de votre réponse et vous en remercions ; Vous avez confirmé au client la prise en charge que vous souhaitez mettre en place et semblez avoir tous les éléments nécessaires au bon déroulé de celle-ci.\n\nNous vous laissons donc poursuivre et reviendrons vers le client et vous dans 10 jours afin de nous assurer de la bonne suite des évènements.\n\nDans cet intervalle, n'hésitez pas à partager sur ce fil toutes avancées, informations utiles tel que lien de suivi si renvoi, prise de RDV, délai de résolution cible etc.\n\nNous vous remercions de votre réactivité et comptons sur vous pour une résolution dans les délais de cette panne.\n\nBonne journée,"
+                            },
+                            {
+                                label: "Demande n° de suivi échange",
+                                text: "Bonjour,\n\nNous accusons réception de votre réponse et vous en remercions.\n\nVous avez confirmé au client la prise en charge de l’échange de son appareil. Nous vous remercions donc de bien vouloir lui communiquer un numéro de suivi valide lui permettant de suivre l’acheminement du nouvel appareil.\n\nMerci de regrouper dans une seule réponse l’ensemble des informations et justificatifs demandés afin de garantir un suivi efficace du dossier.\n\nÀ défaut de réponse complète dans les meilleurs délais, nous pourrons être amenés à procéder au remboursement de la commande.\n\nNous comptons sur votre réactivité afin d’assurer une résolution rapide de ce problème.\n\nBonne journée,\n\nAbdelkrim\nL’équipe Cdiscount"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "1836 - Retour étiquette (10j)",
+                                text: "1836- Mise en attente - 10 jours | En attente du retour du produit : [N° SUIVI]. J’ai informé la cliente que le vendeur a bien fourni une procédure de retour conforme. Je l’ai invitée à retourner le produit à l’aide de l’étiquette de retour et à patienter. De notre côté, nous assurerons le suivi du retour du produit."
+                            },
+                            {
+                                label: "2249 - Échange (6j)",
+                                text: "2249- Mise en attente 6 jours | Le vendeur confirme l’échange. En attente du numéro de suivi."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "cat4",
+                name: "4. Suivi du colis retourné",
+                subcategories: [
+                    {
+                        id: "4.1",
+                        name: "4.1 Produit retourné / Demande preuve de retour",
+                        client: [
+                            {
+                                label: "Déjà retourné (preuve de dépôt)",
+                                text: "Bonjour,\n\nNous constatons que vous avez déjà procédé au retour du produit auprès du vendeur.\n\nNous vous invitons à conserver précieusement votre preuve de dépôt, celle-ci pourra vous être demandée en cas de besoin.\n\nSoyez rassuré, dès que le vendeur aura confirmé la bonne réception du produit retourné, nous pourrons mettre en place une solution adaptée à votre situation et assurer le suivi de votre dossier.\n\nNous restons à votre disposition et vous remercions pour votre patience et votre confiance.\n\nCordialement,\n\nL’équipe Cdiscount"
+                            },
+                            {
+                                label: "Demande preuve pour localiser",
+                                text: "Bonjour,\n\nNous vous remercions pour votre message.\n\nAfin de traiter votre demande, nous avons besoin de localiser votre colis en retour.\n\nNous vous invitons à déposer une preuve de retour mentionnant l’adresse du destinataire ainsi que le numéro de suivi, afin de savoir où le colis a été retourné.\n\nNous vous invitons à rester en contact avec votre vendeur directement dans cette discussion.\n\nNous vous remercions pour votre compréhension.\n\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [],
+                        note: [
+                            {
+                                label: "392 - Preuve retour (7j)",
+                                text: "392- Mise en attente - 7 jours | j'ai invité le client à nous fournir une preuve de retour qui mentionne l'adresse de destinataire, ainsi que le numéro de suivi du colis afin de le localiser et donner suite à la prise en charge de sa demande."
+                            },
+                            {
+                                label: "2249 - Déjà retourné (6j)",
+                                text: "2249- Mise en attente 6 jours | Le client a déjà retourné le produit : [N° SUIVI] // En attente d'une solution adaptée."
+                            },
+                            {
+                                label: "Court",
+                                text: "En attente du retour du produit."
+                            }
+                        ]
+                    },
+                    {
+                        id: "4.2",
+                        name: "4.2 Colis reçu par le vendeur",
+                        client: [
+                            {
+                                label: "Colis reçu (patienter)",
+                                text: "Bonjour,\nLe suivi du colis indique que le vendeur a reçu votre colis le [DATE] : [LIEN DE SUIVI]\n\nNous vous invitons à patienter encore quelques jours afin que le retour soit pleinement enregistré et vérifié par le vendeur.\n\nNous vous invitons à rester en contact avec votre vendeur dans cette discussion et n'hésitez pas à demander notre intervention depuis votre espace client en cas de besoin.\n\nMerci pour votre compréhension,\nL'équipe Cdiscount"
+                            },
+                            {
+                                label: "Relance vendeur après livraison",
+                                text: "Bonjour,\n\nJe viens de relancer le vendeur afin d’obtenir une solution conforme, que ce soit une réparation, un remplacement ou un remboursement, car le produit a bien été livré au vendeur.\n\nJe vous tiendrai informé dès que j’aurai une réponse.\n\nCordialement,\nAbdelkrim\nL'équipe Cdiscount"
+                            },
+                            {
+                                label: "Remboursement frais retour + relance",
+                                text: "Bonjour,\n\nNous constatons que vous avez bien retourné le produit et avancé les frais de livraison pour ce retour.\n\nJe viens donc de procéder au remboursement de vos frais de retour, pour un montant de [MONTANT] €.\n\nConcernant le produit, je viens de relancer le vendeur afin qu'il nous apporte une solution adaptée et conforme, qu'il s'agisse d'une réparation, d'un remplacement ou d'un remboursement, étant donné que le produit a bien été réceptionné par ses services.\n\nJe ne manquerai pas de vous tenir informé dès réception de son retour.\n\nNous vous remercions pour votre patience et votre compréhension.\n\nCordialement,\n\nAbdelkrim\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Mise en œuvre solution (lien suivi)",
+                                text: "Bonjour,\n\nLe client attend une solution suite au renvoi de son colis. Le lien de suivi indique que le colis est livré le [DATE] : [LIEN DE SUIVI]. Nous vous rappelons qu'à réception du colis, vous devez mettre en œuvre la solution proposée au client. Nous vous invitons à la mettre en œuvre au plus vite.\n\nNous vous remercions pour votre prise en charge,\nL'équipe Cdiscount"
+                            },
+                            {
+                                label: "Relance + mise en demeure remboursement",
+                                text: "Bonjour,\n\nNous vous informons que le colis retourné par le client a été livré à votre adresse le [DATE].\n\nNous vous remercions de bien vouloir prendre en charge sa demande et de lui fournir des informations claires sur l’avancement de son dossier.\n\nSans réponse favorable de votre part dans les plus brefs délais, un remboursement sera déclenché à votre charge.\n\nDans l’attente de votre retour rapide.\n\nCordialement,\nAbdelkrim\nL'équipe Cdiscount"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note",
+                                text: "Colis livré au vendeur le [DATE] | Vendeur relancé pour mise en œuvre de la solution SAV."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "cat5",
+                name: "5. Remboursement",
+                subcategories: [
+                    {
+                        id: "5.1",
+                        name: "5.1 Remboursement avec obligation de retour (CGMAD)",
+                        client: [
+                            {
+                                label: "Client",
+                                text: "Bonjour,\n\nVous ne souhaitez pas patienter plus longtemps pour la réparation de votre produit. Nous prenons bien en compte votre choix ! Nous procédons ce jour au remboursement de cette commande.\n\nDès que le vendeur vous donnera une procédure de retour, il vous faudra obligatoirement renvoyer le produit.\n\nMerci pour votre compréhension,\n\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Vendeur",
+                                text: "Bonjour,\n\nA ce jour, vous n'avez pas répondu au client et ainsi n’avez pas respecté les CGMAD.\n\nLe client ne souhaitant pas attendre plus longtemps et n’ayant pas de procédure de retour à sa disposition, nous procédons ce jour au remboursement de la commande à vos frais.\n\nNous vous invitons à mettre à disposition une adresse de retour si vous souhaitez récupérer votre produit.\n\nBonne journée,\n\nL'équipe Cdiscount"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Virement 3-5j + obligation retour",
+                                text: "Le client a été informé du remboursement d’un montant de [MONTANT] €, qui sera visible sur son compte sous 3 à 5 jours ouvrés. Dès que le vendeur lui communiquera la procédure de retour, le client devra obligatoirement renvoyer le produit."
+                            },
+                            {
+                                label: "Bon d'achat + obligation retour",
+                                text: "Le client a été informé qu’un remboursement de [MONTANT] € sera effectué sous forme de bon d’achat, qu’il pourra créditer sur son compte bancaire. Dès que le vendeur lui communiquera la procédure de retour, le client devra obligatoirement renvoyer le produit."
+                            },
+                            {
+                                label: "Espace client + retour si demandé",
+                                text: "J’ai informé le client que son remboursement de [MONTANT] € est disponible sur son espace client Cdiscount et qu’il peut le transférer sur son compte bancaire. Je l’ai également invité à retourner le produit au vendeur si celui-ci en fait la demande."
+                            },
+                            {
+                                label: "Remboursement + bon d'achat réactivé",
+                                text: "J’ai informé le client que le vendeur n’avait toujours pas répondu à nos relances. Afin d’éviter une attente supplémentaire, nous procédons au remboursement du montant du produit d'un montant de [MONTANT] € qui sera visible sur son compte sous 3 à 5 jours ouvrés ; le bon d'achat réactivé. Si le vendeur demande le retour du produit, j’ai indiqué au client qu’il serait dans l’obligation de le retourner."
+                            }
+                        ]
+                    },
+                    {
+                        id: "5.2",
+                        name: "5.2 Remboursement après attente / Délai dépassé",
+                        client: [
+                            {
+                                label: "Client",
+                                text: "Bonjour,\n\nVous ne souhaitez pas patienter plus longtemps pour la réparation de votre produit. Nous prenons bien en compte votre choix ! Nous procédons ce jour au remboursement de cette commande.\n\nMerci pour votre compréhension,\n\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Vendeur",
+                                text: "Bonjour,\n\nA ce jour, vous n'avez pas pu apporter les éléments attestant de la bonne prise en charge du SAV dans le délai imparti.\n\nLe client ne souhaitant attendre plus longtemps et le produit n'étant plus en sa possession, nous procédons ce jour au remboursement de la commande à vos frais.\n\nBonne journée,"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note",
+                                text: "Remboursement aux frais du vendeur suite au dépassement du délai imparti (produit non en possession du client)."
+                            }
+                        ]
+                    },
+                    {
+                        id: "5.3",
+                        name: "5.3 Remboursement sur demande du vendeur",
+                        client: [
+                            {
+                                label: "Client",
+                                text: "Bonjour,\n\nSuite à la confirmation du vendeur, nous procédons ce jour au remboursement de votre commande. Celui-ci sera visible sur votre compte bancaire sous 3 à 5 jours ouvrés.\n\nMerci pour votre compréhension,\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Vendeur",
+                                text: "Bonjour,\n\nA la lecture de votre message du [DATE], nous notons que vous souhaitez procéder au remboursement de cette commande.\n\nNous procédons donc ce jour au remboursement de la commande à vos frais et en informons le client.\n\nBonne journée,"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note",
+                                text: "Remboursement effectué sur demande du vendeur du [DATE]."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "cat6",
+                name: "6. Pièces détachées & Produit de remplacement",
+                subcategories: [
+                    {
+                        id: "6.1",
+                        name: "6.1 Pièces détachées expédiées (en cours d'acheminement)",
+                        client: [
+                            {
+                                label: "Client",
+                                text: "Bonjour,\n\nLe vendeur nous a confirmé avoir procédé à l'envoi des pièces détachées nécessaires à la résolution de votre demande. Votre colis est actuellement en cours d'acheminement.\n\nNous vous invitons à suivre la livraison directement à l'aide du lien de suivi communiqué par le vendeur : [LIEN / N° DE SUIVI].\n\nNous vous laissons réceptionner les pièces et restons à votre disposition depuis ce fil de discussion si besoin. Nous reviendrons vers vous dans un délai de 10 jours afin de nous assurer de la bonne résolution de votre demande.\n\nNous vous remercions pour votre patience et votre collaboration,\n\nCordialement,\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Vendeur",
+                                text: "Bonjour,\n\nNous accusons réception de votre réponse et vous remercions pour l'envoi des pièces détachées ainsi que pour la communication du numéro de suivi.\n\nNous en informons le client afin qu'il puisse suivre l'acheminement du colis via le lien transmis.\n\nNous reprendrons contact avec vous et le client dans 10 jours afin de nous assurer de la bonne réception des pièces et de la résolution complète du dossier.\n\nNous vous remercions de votre réactivité.\n\nBonne journée,\nL'équipe Cdiscount"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note",
+                                text: "Mise en attente - 10 jours | Le vendeur a expédié les pièces détachées (suivi : [N° SUIVI]). Client informé et invité à suivre l'acheminement via le lien fourni par le vendeur."
+                            }
+                        ]
+                    },
+                    {
+                        id: "6.2",
+                        name: "6.2 Pièces détachées livrées / expédiées (Clôture)",
+                        client: [
+                            {
+                                label: "Pièces livrées selon suivi (Clôture)",
+                                text: "Bonjour,\n\nD'après les informations de suivi communiquées par le vendeur ([N° / LIEN DE SUIVI]), les pièces détachées ont bien été livrées le [DATE].\n\nLa solution convenue ayant été mise en œuvre, nous procédons ce jour à la clôture de ce dossier.\n\nNous vous invitons toutefois à rester en contact avec votre vendeur directement depuis ce fil de discussion ou à revenir vers nous si vous rencontrez la moindre difficulté lors de l'installation.\n\nNous vous remercions pour votre compréhension et votre confiance.\n\nCordialement,\nL'équipe Cdiscount"
+                            },
+                            {
+                                label: "Pièces expédiées selon suivi (Clôture)",
+                                text: "Bonjour,\n\nNous constatons que le vendeur a bien procédé à l'expédition des pièces détachées conformément au numéro de suivi communiqué : [N° / LIEN DE SUIVI].\n\nNous vous invitons à suivre l'acheminement de votre colis à l'aide de ce lien. La prise en charge étant conforme, nous procédons à la clôture de ce dossier.\n\nEn cas de souci à la réception, n'hésitez pas à contacter votre vendeur depuis cette discussion ou à solliciter de nouveau notre intervention depuis votre espace client.\n\nCordialement,\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Vendeur",
+                                text: "Bonjour,\n\nNous accusons réception des informations de suivi confirmant l'envoi / la livraison des pièces détachées ([N° DE SUIVI]).\n\nNous en informons le client et procédons ce jour à la clôture du dossier.\n\nNous vous remercions pour votre réactivité et votre prise en charge.\n\nBonne journée,\nL'équipe Cdiscount"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note",
+                                text: "Clôture du dossier | Pièces détachées expédiées/livrées conformément au suivi ([N° DE SUIVI]). Client et vendeur informés de la clôture."
+                            }
+                        ]
+                    },
+                    {
+                        id: "6.3",
+                        name: "6.3 Produit de remplacement expédié / livré (Clôture)",
+                        client: [
+                            {
+                                label: "Produit de remplacement expédié selon suivi (Clôture)",
+                                text: "Bonjour,\n\nNous constatons que le vendeur a bien procédé à l'expédition de votre produit de remplacement. Vous pouvez suivre son acheminement grâce au numéro de suivi communiqué : [N° / LIEN DE SUIVI].\n\nUne solution conforme ayant été apportée à votre demande, nous procédons ce jour à la clôture de ce dossier.\n\nNous vous invitons à rester en contact avec votre vendeur via cette discussion et restons à votre disposition si vous rencontrez le moindre souci à la réception de votre colis.\n\nCordialement,\nL'équipe Cdiscount"
+                            },
+                            {
+                                label: "Produit de remplacement livré selon suivi (Clôture)",
+                                text: "Bonjour,\n\nD'après le numéro de suivi communiqué par le vendeur ([N° / LIEN DE SUIVI]), votre produit de remplacement a bien été livré le [DATE].\n\nVotre demande ayant été résolue, nous procédons ce jour à la clôture de ce dossier.\n\nN'hésitez pas à rester en contact avec votre vendeur via ce fil de discussion ou à revenir vers nous en cas de besoin.\n\nNous vous remercions pour votre patience et votre confiance.\n\nCordialement,\nL'équipe Cdiscount"
+                            }
+                        ],
+                        vendeur: [
+                            {
+                                label: "Vendeur",
+                                text: "Bonjour,\n\nNous accusons réception du numéro de suivi confirmant l'expédition / la livraison du produit de remplacement au client ([N° DE SUIVI]).\n\nNous en informons le client et procédons ce jour à la clôture de ce dossier.\n\nNous vous remercions pour votre réactivité et votre collaboration.\n\nBonne journée,\nL'équipe Cdiscount"
+                            }
+                        ],
+                        note: [
+                            {
+                                label: "Note",
+                                text: "Clôture du dossier | Produit de remplacement expédié/livré selon le suivi ([N° DE SUIVI]). Client et vendeur informés."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // Références DOM
+        const menuBtn = document.getElementById("menuBtn");
+        const menuDropdown = document.getElementById("menuDropdown");
+        const categorySelect = document.getElementById("categorySelect");
+        const subcategorySelect = document.getElementById("subcategorySelect");
+
+        const clientVariantSelect = document.getElementById("clientVariantSelect");
+        const clientText = document.getElementById("clientText");
+        const copyClientBtn = document.getElementById("copyClientBtn");
+
+        const vendeurVariantSelect = document.getElementById("vendeurVariantSelect");
+        const vendeurText = document.getElementById("vendeurText");
+        const copyVendeurBtn = document.getElementById("copyVendeurBtn");
+
+        const noteVariantSelect = document.getElementById("noteVariantSelect");
+        const noteText = document.getElementById("noteText");
+        const copyNoteBtn = document.getElementById("copyNoteBtn");
+
+        /**
+         * Remplit le sélecteur des catégories
+         */
+        function populateCategories() {
+            categorySelect.innerHTML = "";
+            DATA.forEach((cat, index) => {
+                const option = document.createElement("option");
+                option.value = index;
+                option.textContent = cat.name;
+                categorySelect.appendChild(option);
+            });
+            populateSubcategories(0);
+        }
+
+        /**
+         * Remplit le sélecteur des sous-catégories selon la catégorie choisie
+         */
+        function populateSubcategories(catIndex) {
+            const category = DATA[catIndex];
+            subcategorySelect.innerHTML = "";
+            category.subcategories.forEach((sub, index) => {
+                const option = document.createElement("option");
+                option.value = index;
+                option.textContent = sub.name;
+                subcategorySelect.appendChild(option);
+            });
+            renderFields(catIndex, 0);
+        }
+
+        /**
+         * Met à jour un bloc (textarea + sélecteur de variantes si plusieurs variantes existent)
+         */
+        function updateBlock(variants, variantSelectEl, textareaEl) {
+            variantSelectEl.innerHTML = "";
+
+            if (!variants || variants.length === 0) {
+                variantSelectEl.classList.add("hidden");
+                textareaEl.value = "";
+                return;
+            }
+
+            if (variants.length > 1) {
+                variants.forEach((variant, idx) => {
+                    const opt = document.createElement("option");
+                    opt.value = idx;
+                    opt.textContent = variant.label;
+                    variantSelectEl.appendChild(opt);
+                });
+                variantSelectEl.classList.remove("hidden");
+            } else {
+                variantSelectEl.classList.add("hidden");
+            }
+
+            textareaEl.value = variants[0].text;
+        }
+
+        /**
+         * Affiche les 3 champs pour la sous-catégorie sélectionnée
+         */
+        function renderFields(catIndex, subIndex) {
+            const sub = DATA[catIndex].subcategories[subIndex];
+            updateBlock(sub.client, clientVariantSelect, clientText);
+            updateBlock(sub.vendeur, vendeurVariantSelect, vendeurText);
+            updateBlock(sub.note, noteVariantSelect, noteText);
+        }
+
+        /**
+         * Retourne la sous-catégorie active
+         */
+        function getCurrentSubcategory() {
+            const catIndex = parseInt(categorySelect.value, 10) || 0;
+            const subIndex = parseInt(subcategorySelect.value, 10) || 0;
+            return DATA[catIndex].subcategories[subIndex];
+        }
+
+        /**
+         * Copie le contenu d'un textarea dans le presse-papiers
+         */
+        function copyText(textareaEl, buttonEl) {
+            const text = textareaEl.value;
+            if (!text) return;
+
+            try {
+                const temp = document.createElement("textarea");
+                temp.value = text;
+                temp.setAttribute("readonly", "");
+                temp.style.position = "fixed";
+                temp.style.opacity = "0";
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand("copy");
+                document.body.removeChild(temp);
+
+                const originalText = buttonEl.textContent;
+                buttonEl.textContent = "Copié !";
+                buttonEl.classList.remove("bg-blue-600", "hover:bg-blue-700");
+                buttonEl.classList.add("bg-green-600");
+
+                setTimeout(() => {
+                    buttonEl.textContent = originalText;
+                    buttonEl.classList.remove("bg-green-600");
+                    buttonEl.classList.add("bg-blue-600", "hover:bg-blue-700");
+                }, 1200);
+            } catch (err) {
+                console.error("Erreur lors de la copie :", err);
+            }
+        }
+
+        // Événements du menu ⋮
+        menuBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            menuDropdown.classList.toggle("hidden");
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!menuDropdown.contains(e.target) && e.target !== menuBtn) {
+                menuDropdown.classList.add("hidden");
+            }
+        });
+
+        // Événements des sélecteurs Catégorie / Sous-catégorie
+        categorySelect.addEventListener("change", () => {
+            populateSubcategories(parseInt(categorySelect.value, 10));
+        });
+
+        subcategorySelect.addEventListener("change", () => {
+            renderFields(
+                parseInt(categorySelect.value, 10),
+                parseInt(subcategorySelect.value, 10)
+            );
+        });
+
+        // Événements des sélecteurs de variantes
+        clientVariantSelect.addEventListener("change", () => {
+            const sub = getCurrentSubcategory();
+            clientText.value = sub.client[parseInt(clientVariantSelect.value, 10)].text;
+        });
+
+        vendeurVariantSelect.addEventListener("change", () => {
+            const sub = getCurrentSubcategory();
+            vendeurText.value = sub.vendeur[parseInt(vendeurVariantSelect.value, 10)].text;
+        });
+
+        noteVariantSelect.addEventListener("change", () => {
+            const sub = getCurrentSubcategory();
+            noteText.value = sub.note[parseInt(noteVariantSelect.value, 10)].text;
+        });
+
+        // Événements des boutons Copier
+        copyClientBtn.addEventListener("click", () => copyText(clientText, copyClientBtn));
+        copyVendeurBtn.addEventListener("click", () => copyText(vendeurText, copyVendeurBtn));
+        copyNoteBtn.addEventListener("click", () => copyText(noteText, copyNoteBtn));
+
+        // Initialisation au chargement
+        populateCategories();
+    </script>
+</body>
+</html>
